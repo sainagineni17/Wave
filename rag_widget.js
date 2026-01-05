@@ -3,8 +3,8 @@
  * Handles AI assistant queries to the RAG backend
  */
 
-// Configuration
-const RAG_API_URL = 'http://localhost:8000/query';
+// Configuration - Use relative URL if on same host, otherwise use environment variable
+const RAG_API_URL = window.RAG_API_URL || '/query';
 
 /**
  * Toggle the RAG widget modal

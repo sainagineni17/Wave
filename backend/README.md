@@ -203,6 +203,12 @@ All settings can be configured via environment variables in `.env`:
 - `DEFAULT_TOP_K`: Number of documents to retrieve (default: 5)
 - `HYBRID_SEARCH_WEIGHT`: Vector search weight, 0-1 (default: 0.5)
 
+### API
+- `API_HOST`: Host to bind to (default: 0.0.0.0)
+- `API_PORT`: Port to listen on (default: 8000)
+- `CORS_ORIGINS`: Comma-separated allowed origins (default: *). 
+  - ⚠️ **SECURITY**: Set to specific domains in production (e.g., `https://yourdomain.com,https://www.yourdomain.com`)
+
 ## Running Tests
 
 ```bash
@@ -235,6 +241,34 @@ pytest backend/tests/test_api.py -v
 │   PostgreSQL+pgvector    │
 └──────────────────────────┘
 ```
+
+## Security Considerations
+
+### Production Deployment
+
+⚠️ **Important**: The default configuration is designed for development. For production:
+
+1. **CORS Configuration**
+   - Set `CORS_ORIGINS` to specific domains only
+   - Never use `*` in production
+   ```bash
+   CORS_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+   ```
+
+2. **API Keys**
+   - Never commit `.env` file with actual API keys
+   - Use secret management services (AWS Secrets Manager, etc.)
+   - Rotate keys regularly
+
+3. **Database**
+   - Use strong passwords
+   - Enable SSL/TLS connections
+   - Restrict network access
+   - Regular backups
+
+4. **Frontend Configuration**
+   - Update `window.RAG_API_URL` in `kwitter_room.html` to your production API endpoint
+   - Use HTTPS for all API calls
 
 ## Troubleshooting
 

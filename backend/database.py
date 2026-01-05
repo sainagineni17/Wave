@@ -52,7 +52,6 @@ class Database:
                     """
                     INSERT INTO documents (content, embedding, metadata)
                     VALUES (%s, %s, %s)
-                    ON CONFLICT DO NOTHING
                     RETURNING id
                     """,
                     (content, embedding, Json(metadata))

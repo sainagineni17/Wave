@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     # API settings
     API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
     API_PORT: int = int(os.getenv("API_PORT", "8000"))
+    CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "*")  # Comma-separated list of allowed origins
     
     class Config:
         env_file = ".env"
